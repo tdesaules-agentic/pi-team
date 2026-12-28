@@ -8,11 +8,11 @@ const bundle = "file:///opt/pi/node_modules/pi-herdsman/dist/index.js";
 registerHooks({
   load(url, context, next) {
     const result = next(url, context);
-    if (url === bundle) result.source += "\nexport { resolveDefinition, agentDefinitionDelegationEnabled };";
+    if (url === bundle) result.source += "\nexport { resolveDefinition, agentDefinitionDelegationEnabled, agentLaunchArgs };";
     return result;
   },
 });
-const { resolveDefinition, agentDefinitionDelegationEnabled } = await import(bundle);
+const { resolveDefinition, agentDefinitionDelegationEnabled, agentLaunchArgs } = await import(bundle);
 const expected = new Map([
   ["architect", "openai/gpt-6.3-astra:xhigh"],
   ["tech-leader", "openai/gpt-6.3-astra:xhigh"],
@@ -31,6 +31,16 @@ assert.deepEqual(chief.frontmatter.tools, []);
 assert.match(lead.body, /# Project Lead/);
 assert.doesNotMatch(lead.body, /You are the product-owner/);
 assert.deepEqual(lead.frontmatter.agents, [...expected.keys()]);
+// Reproduce Chief's ordinary Lead launch, not an interactive /lead switch.
+const args = agentLaunchArgs(lead, {
+  cwd: "/workspace/project", nativeCoordinatorDefaults: true, omitBodyPrompt: true,
+});
+assert.ok(args.includes("--tools"));
+const tools = args[args.indexOf("--tools") + 1].split(",");
+for (const name of ["list_agents", "delegate_agent", "resume_agent", "message_chief"]) {
+  assert.ok(tools.includes(name), `Chief-launched Lead cannot use ${name}`);
+}
+assert.ok(!tools.includes("edit") && !tools.includes("write"));
 assert.deepEqual(readdirSync("/team/agents").sort(), [...expected.keys()].map(n => n + ".md").sort());
 for (const [name, model] of expected) {
   const definition = resolveDefinition("agent", name);

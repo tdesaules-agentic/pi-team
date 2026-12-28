@@ -1,6 +1,6 @@
 # Pi Team
 
-One cross-project Product Owner and six specialists for Pi Herdsman 0.59.2.
+One cross-project Product Owner and six specialists for Pi Herdsman 0.62.0.
 The Product Owner extends `chief`. It supervises ordinary project Leads or
 an existing Manager, without running project shell commands directly.
 Each `orchestrator-lead` can delegate to all six specialists.
@@ -18,7 +18,11 @@ It checks the profiles against the running image without network access,
 then adds missing definitions to the container's persistent Pi profile.
 Conflicting files abort installation. To update an existing definition,
 review and back it up before removing it and running the installer again.
-`bash test.sh` checks definitions without installing them.
+`bash test.sh` checks definitions and the actual Lead launch arguments.
+`bash tests/delegation.sh` exercises the running image in a disposable
+container without network or credentials. A synthetic Pi provider drives
+Chief → Lead → six specialists and checks the callable coordination tools.
+It does not evaluate model judgment or use the user's subscription.
 
 From the host, run `hdr` with the chezmoi shortcut. The launcher focuses
 the current Chief or opens the `product-owner` workspace and starts Pi
