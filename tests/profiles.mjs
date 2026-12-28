@@ -24,7 +24,12 @@ const expected = new Map([
 const lead = resolveDefinition("lead", "orchestrator-lead");
 const children = ["developer", "quality-engineer", "technical-writer", "security-engineer"];
 assert.match(lead.body, /Delegate bounded execution work/);
-assert.match(lead.body, /You are the product-owner/);
+const chief = resolveDefinition("chief", "chief");
+assert.match(chief.body, /You are the product-owner/);
+assert.deepEqual(chief.frontmatter.agents, []);
+assert.deepEqual(chief.frontmatter.tools, []);
+assert.match(lead.body, /# Project Lead/);
+assert.doesNotMatch(lead.body, /You are the product-owner/);
 assert.deepEqual(lead.frontmatter.agents, [...expected.keys()]);
 assert.deepEqual(readdirSync("/team/agents").sort(), [...expected.keys()].map(n => n + ".md").sort());
 for (const [name, model] of expected) {
@@ -45,4 +50,4 @@ for (const [name, model] of expected) {
   assert.deepEqual(role.tools, tools, name);
   console.log(`${name}: ${model}`);
 }
-console.log("Product Owner: native orchestration + six direct specialists");
+console.log("Product Owner (Chief) → project Lead → six specialists");

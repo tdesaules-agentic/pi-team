@@ -11,13 +11,14 @@ stage=$(podman exec "$container" mktemp -d /tmp/pi-team.XXXXXXXX)
 trap 'podman exec "$container" rm -rf "$stage"' EXIT
 podman cp agents "$container:$stage/agents"
 podman cp coordinators "$container:$stage/coordinators"
+podman cp open-po.mjs "$container:$stage/open-po.mjs"
 podman exec -i "$container" node --input-type=module - "$stage" <<'JS'
 import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 const root = join(process.env.HOME, ".pi/agent");
 const stage = process.argv[2];
 const paths = readdirSync(join(stage, "agents")).map(file => `agents/${file}`);
-paths.push("coordinators/leads/orchestrator-lead.md");
+paths.push("coordinators/leads/orchestrator-lead.md", "coordinators/chief.md", "open-po.mjs");
 const pending = [];
 for (const path of paths) {
   const target = join(root, path);
@@ -31,7 +32,7 @@ for (const { target, content } of pending) {
 }
 for (const [file, defaults] of [
   ["settings.json", { defaultProvider: "openai", defaultModel: "gpt-6.3-astra", defaultThinkingLevel: "high" }],
-  ["pi-herdsman/config.json", { defaultLeadExecution: "orchestrate", maxAgentDepth: 2 }],
+  ["pi-herdsman/config.json", { defaultLeadExecution: "orchestrate", maxAgentDepth: 2, projectsDirectory: "/workspace" }],
 ]) {
   const target = join(root, file);
   const config = existsSync(target) ? JSON.parse(readFileSync(target, "utf8")) : {};
@@ -42,5 +43,5 @@ for (const [file, defaults] of [
   writeFileSync(temp, JSON.stringify(merged, null, 2) + "\n", { flag: "wx", mode: 0o600 });
   renameSync(temp, target);
 }
-console.log(`${pending.length} profiles installed. Start a new session with pi.`);
+console.log(`${pending.length} files installed. Connect from the host with hdr.`);
 JS
