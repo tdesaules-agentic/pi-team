@@ -1,7 +1,10 @@
 # Pi Team
 
 One Product Owner and six specialists for Pi Herdsman 0.59.2. The Product
-Owner extends `orchestrator-lead` and is the only direct delegator.
+Owner extends `orchestrator-lead` and can delegate to all six specialists.
+Architect and Tech Leader can each delegate to Developer, Quality Engineer,
+Technical Writer and Security Engineer. These four are leaves. The Tech
+Leader has all seven mission tools, including shell and file editing.
 Its model and thinking level come from the Pi session, not the Markdown
 overlay. All specialist definitions use ChatGPT OAuth via Pi's OpenAI
 provider. The subscription must support the configured models.
@@ -19,10 +22,13 @@ From the host, connect with `hdr --remote agentic`. In a new pane:
 
 ```sh
 cd /workspace/chez-moi
-pi --model openai/gpt-6.3-astra:high
+pi
 ```
 
-In Pi, select `/lead-orchestrate`. Inspect the definitions with
+The installer fills missing defaults for new sessions: `openai/gpt-6.3-astra`
+with high reasoning, `orchestrate` and two delegation levels. Existing choices
+take precedence. For a session already in flexible mode, select
+`/lead-orchestrate`. Inspect the definitions with
 `/herdsman-definitions`. `/lead-flexible` returns to the ordinary Lead.
 For another project, start Pi inside its own mission directory.
 

@@ -8,11 +8,11 @@ const bundle = "file:///opt/pi/node_modules/pi-herdsman/dist/index.js";
 registerHooks({
   load(url, context, next) {
     const result = next(url, context);
-    if (url === bundle) result.source += "\nexport { resolveDefinition };";
+    if (url === bundle) result.source += "\nexport { resolveDefinition, agentDefinitionDelegationEnabled };";
     return result;
   },
 });
-const { resolveDefinition } = await import(bundle);
+const { resolveDefinition, agentDefinitionDelegationEnabled } = await import(bundle);
 const expected = new Map([
   ["architect", "openai/gpt-6.3-astra:xhigh"],
   ["tech-leader", "openai/gpt-6.3-astra:xhigh"],
@@ -22,18 +22,22 @@ const expected = new Map([
   ["technical-writer", "openai/gpt-6.1-terra:medium"],
 ]);
 const lead = resolveDefinition("lead", "orchestrator-lead");
+const children = ["developer", "quality-engineer", "technical-writer", "security-engineer"];
 assert.match(lead.body, /Delegate bounded execution work/);
 assert.match(lead.body, /You are the product-owner/);
 assert.deepEqual(lead.frontmatter.agents, [...expected.keys()]);
 assert.deepEqual(readdirSync("/team/agents").sort(), [...expected.keys()].map(n => n + ".md").sort());
 for (const [name, model] of expected) {
-  const { frontmatter: role, body } = resolveDefinition("agent", name);
+  const definition = resolveDefinition("agent", name);
+  const { frontmatter: role, body } = definition;
   assert.equal(`${role.model}:${role.thinking}`, model, name);
-  assert.deepEqual(role.agents, [], name);
+  const delegates = name === "architect" || name === "tech-leader";
+  assert.deepEqual(role.agents, delegates ? children : [], name);
+  assert.equal(agentDefinitionDelegationEnabled(definition), delegates, name);
   assert.equal(role.noExtensions, true, name);
   assert.equal(role.inheritProjectContext, true, name);
   assert.ok(body.trim(), name);
-  const writer = ["developer", "quality-engineer", "technical-writer"].includes(name);
+  const writer = ["developer", "quality-engineer", "technical-writer", "tech-leader"].includes(name);
   const shell = ["developer", "quality-engineer", "tech-leader"].includes(name);
   const tools = ["read", "ls", "find", "grep"];
   if (shell) tools.push("bash");

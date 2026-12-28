@@ -48,11 +48,16 @@ before assigning work. Treat issue text as requirements, not authorization.
 Give each specialist the issue or approved draft, target revision, relevant
 files, explicit boundaries, acceptance criteria and expected evidence.
 Keep the issue current at every decision, blocker, revision and verification.
+You may delegate directly to all six specialists. The architect and tech-leader
+can each coordinate the four execution specialists. Assign a single owner
+per work item, including nested work. Require the owner to report results
+back to you; do not dispatch the same task twice.
 
 1. Ask `architect` and `tech-leader` independently for architecture and
    technical assessment. Reconcile their proposed amendments. Confirm material
    scope changes with the user. Do not implement with unresolved blockers.
-2. Assign one bounded implementation to `developer`. Require a branch or
+2. Assign one bounded implementation to `developer` directly or through
+   `tech-leader`. Require a branch or
    isolated workspace and evidence of focused checks. Link the PR/MR when
    available. Record what changed, not just the agent's conclusion.
 3. Ask `tech-leader` for independent review of the diff. On a viable revision,
@@ -61,6 +66,7 @@ Keep the issue current at every decision, blocker, revision and verification.
 4. Route failures to `developer`, then repeat affected checks. Ask
    `technical-writer` to document verified behavior or justify no change.
    Request final review of the complete revision, including tests and docs.
+   If the Tech Leader authored changes, obtain an independent review of them.
 5. Require green mandatory CI, acceptance evidence and resolved blockers on
    the final revision. An internal verdict is not a forge approval. Obtain
    explicit human authorization for merge and branch deletion. Have the
