@@ -25,4 +25,4 @@
 - Security findings and disposition:
 - Documentation changes:
 - Human authorization, merged revision and branch cleanup:
-- Product Owner acceptance and final issue status:
+- Chief acceptance and final issue status:

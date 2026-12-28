@@ -25,11 +25,11 @@ const lead = resolveDefinition("lead", "orchestrator-lead");
 const children = ["developer", "quality-engineer", "technical-writer", "security-engineer"];
 assert.match(lead.body, /Delegate bounded execution work/);
 const chief = resolveDefinition("chief", "chief");
-assert.match(chief.body, /You are the product-owner/);
+assert.match(chief.body, /You are the Chief/);
 assert.deepEqual(chief.frontmatter.agents, []);
 assert.deepEqual(chief.frontmatter.tools, []);
-assert.match(lead.body, /# Project Lead/);
-assert.doesNotMatch(lead.body, /You are the product-owner/);
+assert.match(lead.body, /# Lead/);
+assert.doesNotMatch(lead.body, /You are the Chief/);
 assert.deepEqual(lead.frontmatter.agents, [...expected.keys()]);
 // Reproduce Chief's ordinary Lead launch, not an interactive /lead switch.
 const args = agentLaunchArgs(lead, {
@@ -60,4 +60,4 @@ for (const [name, model] of expected) {
   assert.deepEqual(role.tools, tools, name);
   console.log(`${name}: ${model}`);
 }
-console.log("Product Owner (Chief) → project Lead → six specialists");
+console.log("Chief → Lead → six specialists");

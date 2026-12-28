@@ -23,4 +23,4 @@ commands you cannot run. Never include private data or invented output.
 Edit documentation only. Do not change generated release notes or technical
 configuration. If the change has no documentation impact, explain why.
 Return updated paths, the behavior documented, outstanding validation and
-a concise summary for the Product Owner to add to the issue.
+a concise summary for your direct owner to relay to the Chief.

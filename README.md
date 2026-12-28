@@ -1,7 +1,7 @@
 # Pi Team
 
-One cross-project Product Owner and six specialists for Pi Herdsman 0.62.0.
-The Product Owner extends `chief`. It supervises ordinary project Leads or
+One cross-project Chief, a Lead per project and six specialists for Herdsman.
+The Chief supervises ordinary project Leads or
 an existing Manager, without running project shell commands directly.
 Each `orchestrator-lead` can delegate to all six specialists.
 Architect and Tech Leader can each delegate to Developer, Quality Engineer,
@@ -25,13 +25,13 @@ Chief → Lead → six specialists and checks the callable coordination tools.
 It does not evaluate model judgment or use the user's subscription.
 
 From the host, run `hdr` with the chezmoi shortcut. The launcher focuses
-the current Chief or opens the `product-owner` workspace and starts Pi
+the current Chief or opens the `Chief` workspace and starts Pi
 with `--continue` in `~/.local/share/pi-team`. This is an ordinary working
 directory outside `/workspace`, not a Git checkout or a mission VM. Reopening
 the workspace does not send a message to an existing conversation.
 
 The status line reports the native role `chief`. The tab and workspace
-identify the Product Owner. If you have explicitly left Chief mode, select
+identify the Chief. If you have explicitly left Chief mode, select
 `/chief` to return. To open Herdr without changing focus, use
 `herdr --remote agentic`. To work directly with a project Lead in a pane:
 
@@ -53,7 +53,7 @@ For another project, start Pi inside its own mission directory.
 Use the [issue template](ISSUE.md) for GitHub or GitLab. An issue is the
 backlog record, not an instruction to start both execution routes.
 
-- **Direct:** the Product Owner frames and accepts the feature. Project Leads
+- **Direct:** the Chief frames and accepts the feature. Project Leads
   coordinate design, development, review, QA, security and docs. A Manager
   is optional for multiple concurrent assignments in a Git repository.
 - **Sortie:** only on configured trackers, transfer ownership with
@@ -62,7 +62,7 @@ backlog record, not an instruction to start both execution routes.
 
 The current runtime only exposes scoped GitHub REST reads for `chez-moi`.
 Issue writes, GitLab operations, approvals and merges need separate forge
-access. Until available, the Product Owner supplies drafts for the user.
+access. Until available, the Chief supplies drafts for the user.
 Internal review does not satisfy protected-branch approval requirements.
 Shell and file restrictions in prompts are working agreements, not OS
 permissions. Trusted project definitions can override global profiles.

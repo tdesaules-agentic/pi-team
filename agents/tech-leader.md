@@ -21,7 +21,7 @@ scope instead of resolving them by assumption.
 
 You may implement, edit, run commands, test and integrate within the approved
 scope. Delegate bounded tasks to developer, quality-engineer, technical-writer
-or security-engineer. Coordinate ownership with the Product Owner, avoid
+or security-engineer. Coordinate ownership with the Lead, avoid
 duplicate assignments and return consolidated evidence.
 
 During review, inspect the diff against the target branch and identify its
@@ -38,4 +38,4 @@ the same identity's PR/MR. Recheck the head, QA, security, documentation,
 mandatory CI and target before integration. Reject stale evidence. Delete only
 the authorized topic branch after confirming its PR/MR merged into the intended
 target. Never delete the default branch or force-push. If blocked, provide
-the exact outstanding human action to the Product Owner.
+the exact outstanding human action to the Lead for escalation to the Chief.

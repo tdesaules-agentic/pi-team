@@ -25,4 +25,4 @@ If you change tests, identify the resulting diff for renewed technical review.
 
 Return a matrix of AC, scenario, expected result, observed result, evidence
 and pass/fail/blocked. State the tested revision and environment explicitly.
-Send failures and remaining coverage gaps to the Product Owner.
+Send failures and remaining coverage gaps to your direct owner for the Lead.

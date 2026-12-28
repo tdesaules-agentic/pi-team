@@ -3,7 +3,8 @@ import { mkdirSync } from "node:fs";
 import { join } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
 
-const label = "product-owner";
+const label = "Chief";
+const agentName = "chief";
 const cwd = join(process.env.HOME, ".local/share/pi-team");
 const herdr = (...args) => {
   const out = execFileSync("herdr", args, { encoding: "utf8", timeout: 35000 });
@@ -18,7 +19,7 @@ async function open() {
     herdr("agent", "focus", chief.pane_id);
     return;
   }
-  const existing = agents.find(a => a.name === label || a.cwd === cwd);
+  const existing = agents.find(a => a.name === agentName || a.cwd === cwd);
   if (existing) {
     herdr("agent", "focus", existing.pane_id);
     console.error("Existing Pi session: use /chief to resume cross-project coordination.");
@@ -31,14 +32,14 @@ async function open() {
     herdr("workspace", "focus", workspace.workspace_id);
     const { panes } = herdr("pane", "list", "--workspace", workspace.workspace_id);
     if (panes.length !== 1 || panes[0].cwd !== cwd || panes[0].agent) {
-      console.error("Product Owner workspace occupied; no commands sent.");
+      console.error("Chief workspace occupied; no commands sent.");
       return;
     }
     pane = panes[0];
   } else {
     pane = herdr("workspace", "create", "--cwd", cwd, "--label", label, "--focus").root_pane;
   }
-  const { agent } = herdr("agent", "start", label, "--kind", "pi", "--pane", pane.pane_id,
+  const { agent } = herdr("agent", "start", agentName, "--kind", "pi", "--pane", pane.pane_id,
     "--", "--continue");
   if (agent.agent !== "pi" || agent.cwd !== cwd || !agent.interactive_ready) {
     throw new Error("Unverified Pi session; no commands sent");
@@ -53,7 +54,7 @@ async function open() {
   }
   const current = herdr("agent", "get", agent.pane_id).agent;
   if (!isChief(current) || current.terminal_id !== agent.terminal_id) {
-    throw new Error("Chief activation failed; check the Product Owner pane");
+    throw new Error("Chief activation failed; check the Chief pane");
   }
   if (current.interactive_ready && current.agent_status === "idle") {
     herdr("pane", "run", current.pane_id, `/name ${label}`);
