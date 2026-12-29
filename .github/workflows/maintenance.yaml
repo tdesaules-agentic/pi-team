@@ -1,0 +1,21 @@
+name: maintenance
+run-name: '(${{ github.ref_type }}/${{ github.ref_name }}): ${{ github.workflow }}'
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '37 3 * * 1'
+permissions:
+  contents: read
+  packages: read
+concurrency:
+  group: maintenance
+  cancel-in-progress: false
+jobs:
+  maintenance:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 45
+    steps:
+      - uses: tdesaules/github-actions/composites/maintenance@67aa63cd9c5096b6c7c3cec230d1d1f3b6883460
+        with:
+          app-id: ${{ vars.BOT_APP_ID }}
+          private-key: ${{ github.ref == 'refs/heads/main' && secrets.BOT_APP_PRIVATE_KEY || '' }}

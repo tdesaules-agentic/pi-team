@@ -1,0 +1,19 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended"],
+  "automerge": false,
+  "semanticCommits": "enabled",
+  "semanticCommitScope": "deps",
+  "commitBody": "Keep the qualified profile runtime and CI tools current.",
+  "packageRules": [
+    { "matchManagers": ["github-actions"], "semanticCommitScope": "actions" }
+  ],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "managerFilePatterns": ["/^test\\.sh$/"],
+      "matchStrings": ["# renovate: depName=(?<depName>\\S+)\\s+runtime=(?<currentValue>[0-9.]+)@(?<currentDigest>sha256:[a-f0-9]{64})"],
+      "datasourceTemplate": "docker"
+    }
+  ]
+}

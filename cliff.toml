@@ -1,0 +1,25 @@
+[changelog]
+header = "# Changelog\n"
+body = """
+{% if version %}## {{ version }}{% else %}## Unreleased{% endif %}
+{% for commit in commits %}
+- {{ commit.message }} ({{ commit.id | truncate(length=7, end=\"\") }})
+{% endfor %}
+"""
+
+[git]
+conventional_commits = true
+filter_unconventional = true
+tag_pattern = "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+commit_parsers = [
+  { field = "breaking", pattern = "true", group = "Changed" },
+  { message = "^feat", group = "Added" },
+  { message = "^fix", group = "Fixed" },
+  { message = "^perf", group = "Changed" },
+  { message = ".*", skip = true },
+]
+
+[bump]
+initial_tag = "1.0.0"
+features_always_bump_minor = true
+breaking_always_bump_major = true
