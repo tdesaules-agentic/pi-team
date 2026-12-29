@@ -15,9 +15,11 @@ provider. The subscription must support the configured models.
 
 With the rootless `agentic` container running, execute `bash install.sh`.
 It checks the profiles against the running image without network access,
-then adds missing definitions to the container's persistent Pi profile.
-Conflicting files abort installation. To update an existing definition,
-review and back it up before removing it and running the installer again.
+then installs the profiles and [shared workflow](coordinators/_shared.md).
+The installer tracks managed hashes in `pi-team-managed.json` inside the
+persistent Pi profile. It upgrades unchanged definitions and refuses local
+edits before overwriting any profile. Back up and reconcile conflicting
+files manually. Run only one installer at a time.
 `bash test.sh` checks definitions and the actual Lead launch arguments.
 `bash tests/delegation.sh` exercises the running image in a disposable
 container without network or credentials. A synthetic Pi provider drives
@@ -60,9 +62,14 @@ backlog record, not an instruction to start both execution routes.
   `sortie-ready`. Do not dispatch the direct team for the same issue.
   Sortie still uses its existing worker until the ACP migration.
 
-The current runtime only exposes scoped GitHub REST reads for `chez-moi`.
-Issue writes, GitLab operations, approvals and merges need separate forge
-access. Until available, the Chief supplies drafts for the user.
+Keep one issue, branch, reviewed head and PR per delivery. Release strategy
+belongs to the project. Only a verified, accepted delivery may trigger
+bounded cleanup under the approved policy. Use `not_planned` for explicitly
+abandoned issues when closure is requested. Preserve deferred work.
+
+The host controls GitHub access for each mission. GitLab authentication
+requires separate provisioning; origin discovery alone grants no rights.
+If blocked, the Chief reports the exact missing operation.
 Internal review does not satisfy protected-branch approval requirements.
 Shell and file restrictions in prompts are working agreements, not OS
 permissions. Trusted project definitions can override global profiles.

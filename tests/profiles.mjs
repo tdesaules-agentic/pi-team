@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { registerHooks } from "node:module";
-import { readdirSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 
 // Exercise the installed Herdsman parser and precedence rules. This test-only
 // hook exposes an internal resolver in this process, without editing the image.
@@ -25,6 +25,11 @@ const lead = resolveDefinition("lead", "orchestrator-lead");
 const children = ["developer", "quality-engineer", "technical-writer", "security-engineer"];
 assert.match(lead.body, /Delegate bounded execution work/);
 const chief = resolveDefinition("chief", "chief");
+const shared = readFileSync("/team/coordinators/_shared.md", "utf8").split("\n---\n")[1].trim();
+assert.ok(shared.length > 0);
+for (const role of [chief, lead]) {
+  assert.equal(role.body.split(shared).length, 2, "shared workflow must resolve exactly once");
+}
 assert.match(chief.body, /You are the Chief/);
 assert.deepEqual(chief.frontmatter.agents, []);
 assert.deepEqual(chief.frontmatter.tools, []);

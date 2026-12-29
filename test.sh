@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "$0")"
-image=${PI_IMAGE:-ghcr.io/tdesaules-agentic/agentic-runtime@sha256:e0dc2917a6ec21da0e33e2d5f5e6ec5ac27009c5349651f2de0af0ace9f1d421}
+image=${PI_IMAGE:-ghcr.io/tdesaules-agentic/agentic-runtime@sha256:3c7004c90be4f6dcf69f0a5b44dcd9b572e4a9c1e2412622f4c77fcc5f7a2bbe}
 podman run --rm --pull=never --network=none --read-only --cap-drop=ALL \
     --security-opt=no-new-privileges -e PI_CODING_AGENT_DIR=/team \
     -v "$PWD/agents:/team/agents:ro,z" \
