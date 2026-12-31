@@ -1,0 +1,18 @@
+name: release
+run-name: '(${{ github.ref_type }}/${{ github.ref_name }}): ${{ github.workflow }}'
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: team-release-prepare
+  cancel-in-progress: false
+jobs:
+  release-prepare:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 15
+    steps:
+      - uses: tdesaules/github-actions/composites/release-prepare@0ad2fb0ddac6dfd613e02e2c30e735437b769de2
+        with:
+          app-id: ${{ vars.BOT_APP_ID }}
+          private-key: ${{ github.ref == 'refs/heads/main' && secrets.BOT_APP_PRIVATE_KEY || '' }}
