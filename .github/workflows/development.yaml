@@ -1,0 +1,63 @@
+name: development
+run-name: '(${{ github.ref_type }}/${{ github.ref_name }}): ${{ github.workflow }}'
+on:
+  push:
+    branches: ['**']
+    tags: ['**']
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.ref_type == 'tag' && 'team-publication' || format('team-development-{0}', github.ref) }}
+  cancel-in-progress: ${{ github.ref_type == 'branch' }}
+jobs:
+  check:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    outputs:
+      lint: ${{ steps.plan.outputs.lint }}
+      build: ${{ steps.plan.outputs.build }}
+      tag: ${{ steps.plan.outputs.tag }}
+    steps:
+      - id: plan
+        uses: tdesaules/github-actions/composites/check@912f8d194e7c7b46cfe82b2e2e041866d188f8b1
+        with:
+          component: pi-team
+          scope: team
+  lint:
+    needs: [check]
+    runs-on: ubuntu-26.04
+    timeout-minutes: 15
+    steps:
+      - uses: tdesaules/github-actions/composites/lint@912f8d194e7c7b46cfe82b2e2e041866d188f8b1
+        with:
+          target: ${{ github.sha }}
+          lint: ${{ needs.check.outputs.lint }}
+  pi-team:
+    needs: [check, lint]
+    if: ${{ needs.check.outputs.build == 'true' }}
+    runs-on: ubuntu-26.04
+    timeout-minutes: 20
+    outputs:
+      artifact-id: ${{ steps.qualify.outputs.artifact-id }}
+    steps:
+      - id: qualify
+        uses: tdesaules/github-actions/composites/qualify-source@912f8d194e7c7b46cfe82b2e2e041866d188f8b1
+  release:
+    needs: [check, lint, pi-team]
+    if: >-
+      ${{ !cancelled() && github.event_name == 'push' && github.ref_type == 'tag' &&
+          needs.check.result == 'success' && needs.check.outputs.tag == github.ref_name &&
+          needs.lint.result == 'success' && needs.check.outputs.build == 'true' &&
+          needs['pi-team'].result == 'success' }}
+    permissions:
+      actions: read
+      contents: write
+      id-token: write
+    runs-on: ubuntu-26.04
+    timeout-minutes: 20
+    steps:
+      - uses: tdesaules/github-actions/composites/release@912f8d194e7c7b46cfe82b2e2e041866d188f8b1
+        with:
+          component: pi-team
+          artifact-id: ${{ needs['pi-team'].outputs.artifact-id }}
+          token: ${{ github.token }}

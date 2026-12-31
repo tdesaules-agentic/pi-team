@@ -73,3 +73,20 @@ If blocked, the Chief reports the exact missing operation.
 Internal review does not satisfy protected-branch approval requirements.
 Shell and file restrictions in prompts are working agreements, not OS
 permissions. Trusted project definitions can override global profiles.
+
+## Source releases
+
+The `development` workflow checks pushes, lints selected files and tests
+the portable team definitions and the Git source archive. The native
+Herdsman test above and the [live acceptance procedure](ACCEPTANCE.md) are
+separate. No model subscription is required in CI.
+
+After integration, dispatch `release` on `main` without inputs. It uses
+git-cliff and the repository App to prepare the changelog and annotated
+SemVer tag. Only the tag run publishes a GitHub Release after qualification.
+Check the `release` job, tag commit and signed evidence before pinning the
+GitHub source archive and its compressed SHA-256 in chezmoi. The evidence
+tree digest identifies Git contents, not GitHub's gzip encoding.
+
+Configure `BOT_APP_ID` and `BOT_APP_PRIVATE_KEY` for preparation and weekly
+`maintenance`. Branch qualification uses read-only repository permissions.
