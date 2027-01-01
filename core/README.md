@@ -22,15 +22,19 @@ launch. Keep the historical OpenAI team available for rollback.
 ## Forge ownership
 
 | Step | Direct | Sortie |
-|---|---|---|
+| --- | --- | --- |
 | Requirements, criteria, route | Chief | Chief |
 | Ticket and dependencies | Manager | Manager, then one handoff |
 | Branch and checkout | Manager via `delegate_work` | Worker |
 | Delivery | Managed Lead with Architect, Developer and Reviewer | Worker |
 | Push, PR, CI and corrections | Managed Lead | Worker under Sortie policy |
-| Acceptance decision | Human via Chief, for the reviewed head and target | Same |
-| Merge and cleanup | Authorized Lead while active, then authorized lifecycle operations | Sortie policy and authorized operator |
-| Check issue closure and release | Manager reports to Chief | Manager reconciles worker results |
+| Merge approval | Human via Chief | Human via Chief |
+| Merge and cleanup | Authorized Lead or operator | Sortie policy |
+| Check closure and release | Manager | Manager |
+
+Approval applies to the reviewed head and target only. The Manager verifies
+the outcome and reports to the Chief. Use an authorized operator if the
+Lead has already settled or the worker cannot perform cleanup.
 
 `forge_issue` and `validate_change` are reserved tool names. Missing tools
 must block the corresponding writes or independent execution. Require CI
