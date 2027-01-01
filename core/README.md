@@ -25,16 +25,26 @@ launch. Keep the historical OpenAI team available for rollback.
 | --- | --- | --- |
 | Requirements, criteria, route | Chief | Chief |
 | Ticket and dependencies | Manager | Manager, then one handoff |
-| Branch and checkout | Manager via `delegate_work` | Worker |
-| Delivery | Managed Lead with Architect, Developer and Reviewer | Worker |
-| Push, PR, CI and corrections | Managed Lead | Worker under Sortie policy |
-| Merge approval | Human via Chief | Human via Chief |
-| Merge and cleanup | Authorized Lead or operator | Sortie policy |
+| Dispatch | Manager | Sortie after claim |
+| Branch and checkout | One per issue | Reuse the claimed assignment |
+| Delivery | Managed Lead and specialists | Same team |
+| Push, PR and CI | Managed Lead | Lead via Sortie publisher |
+| Merge and cleanup | Authorized automation | Authorized automation |
 | Check closure and release | Manager | Manager |
+| Functional test | Human after merge | Human after merge |
 
-Approval applies to the reviewed head and target only. The Manager verifies
-the outcome and reports to the Chief. Use an authorized operator if the
-Lead has already settled or the worker cannot perform cleanup.
+The same team implements both routes. Sortie owns scheduling and coordinates
+one assignment after `sortie-ready`; the existing ACP worker cannot yet
+dispatch this team. Merge only the independently reviewed revision after
+CI and forge requirements pass. Send functional feedback to the Chief for
+a linked iteration. Keep the historical team's approval contract unchanged.
+
+The optional lab settings in `delegation.json` enable fresh delegation to
+Sol High after a confirmed Neon failure. Merge them into a disposable
+Herdsman configuration only. Overrides are global across controllers, so
+the allowlist alone cannot limit this capability to the Developer. The
+Lead must confirm termination and reconcile work before assigning a retry.
+There is no automatic timeout monitor in these files.
 
 `forge_issue` and `validate_change` are reserved tool names. Missing tools
 must block the corresponding writes or independent execution. Require CI

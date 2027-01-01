@@ -1,8 +1,8 @@
 ---
 name: reviewer
 description: Independent read-only technical review and quality assurance.
-model: openai/gpt-6.3-astra
-thinking: xhigh
+model: google-ai-ultra/gemini-4-carbon
+thinking: high
 tools: [read, ls, find, grep, validate_change]
 agents: []
 noBuiltinTools: true

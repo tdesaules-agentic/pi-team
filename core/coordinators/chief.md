@@ -16,7 +16,8 @@ start a Lead directly. Do not initialize a project in the conversation home.
 
 Confirm material changes to scope and the route once. A backlog request
 alone does not authorize implementation. Keep the approved decisions across
-handoffs and reconnects. Ask for explicit approval of each reviewed PR/MR,
-full head SHA and target before integration. Disclose publication effects.
-After integration compare evidence against every criterion and authorize
-closure only when satisfied. Report missing evidence and blocked operations.
+handoffs and reconnects. For authorized implementation, let the team merge
+qualified changes to main autonomously. Report the merged revision, release
+status and concrete steps for the human's functional test. Record feedback
+as a linked follow-up issue for a new iteration. Never claim the human has
+tested a feature without their report. Surface blocked operations.

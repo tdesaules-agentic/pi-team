@@ -1,4 +1,5 @@
 """Portable source contract for the catalog's offline test runner."""
+import json
 import unittest
 from pathlib import Path
 
@@ -32,6 +33,17 @@ class TeamContract(unittest.TestCase):
         chief = profile("core/coordinators/chief.md")
         manager = profile("core/coordinators/managers/manager.md")
         lead = profile("core/coordinators/leads/managed-lead.md")
+        self.assertEqual((manager["model"], manager["thinking"]),
+                         ("google-ai-ultra/gemini-4-neon", "high"))
+        for name, model in (("developer", "neon"), ("reviewer", "carbon"),
+                            ("architect", "carbon")):
+            role = profile(f"core/agents/{name}.md")
+            self.assertEqual((role["model"], role["thinking"]),
+                             (f"google-ai-ultra/gemini-4-{model}", "high"))
+        self.assertEqual(json.loads((ROOT / "core/delegation.json").read_text()), {
+            "allowAgentModelOverrides": True,
+            "allowedAgentModels": ["openai/gpt-6.2-sol"],
+        })
         self.assertNotIn("model", chief)
         self.assertEqual(chief["tools"], [])
         self.assertEqual(manager["agents"], [])

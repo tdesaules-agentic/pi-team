@@ -1,0 +1,4 @@
+{
+  "allowAgentModelOverrides": true,
+  "allowedAgentModels": ["openai/gpt-6.2-sol"]
+}
