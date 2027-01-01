@@ -28,6 +28,35 @@ def profile(path):
 
 
 class TeamContract(unittest.TestCase):
+    def test_core_candidate(self):
+        chief = profile("core/coordinators/chief.md")
+        manager = profile("core/coordinators/managers/manager.md")
+        lead = profile("core/coordinators/leads/managed-lead.md")
+        self.assertNotIn("model", chief)
+        self.assertEqual(chief["tools"], [])
+        self.assertEqual(manager["agents"], [])
+        self.assertCountEqual(manager["tools"], READ | {"forge_issue"})
+        self.assertFalse({"edit", "write"}.intersection(lead["tools"]))
+        roles = {"architect": READ, "developer": ALL, "reviewer": READ | {"validate_change"}}
+        self.assertCountEqual(lead["agents"], roles)
+        self.assertCountEqual((ROOT / "core/agents").glob("*.md"),
+                              [ROOT / f"core/agents/{name}.md" for name in roles])
+        for definition in (chief, manager, lead, profile("core/coordinators/_shared.md")):
+            self.assertEqual(definition["bodyMode"], "append")
+        for name, tools in roles.items():
+            role = profile(f"core/agents/{name}.md")
+            self.assertEqual(role["agents"], [])
+            self.assertCountEqual(role["tools"], tools)
+            self.assertFalse(role["inheritAncestorContext"])
+            self.assertFalse(role["inheritGlobalContext"])
+            self.assertTrue(role["noSkills"])
+        for role in [manager, lead, *(profile(f"core/agents/{n}.md") for n in roles)]:
+            self.assertTrue(role["noBuiltinTools"])
+            self.assertTrue(role["noExtensions"])
+            self.assertEqual(role["extensions"], ["/opt/pi/runtime/tools.mjs"])
+            if role["model"] == "google-ai-ultra/gemini-4-carbon":
+                self.assertIn(role["thinking"], {"low", "medium", "high"})
+
     def test_coordinators(self):
         chief = profile("coordinators/chief.md")
         lead = profile("coordinators/leads/orchestrator-lead.md")
