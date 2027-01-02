@@ -47,9 +47,11 @@ class TeamContract(unittest.TestCase):
         self.assertNotIn("model", chief)
         self.assertEqual(chief["tools"], [])
         self.assertEqual(manager["agents"], [])
-        self.assertCountEqual(manager["tools"], READ | {"forge_issue"})
-        self.assertFalse({"edit", "write"}.intersection(lead["tools"]))
-        roles = {"architect": READ, "developer": ALL, "reviewer": READ | {"validate_change"}}
+        guest_read = {f"guest_{name}" for name in READ}
+        self.assertCountEqual(manager["tools"], guest_read | {"forge_issue"})
+        self.assertFalse({"guest_edit", "guest_write"}.intersection(lead["tools"]))
+        roles = {"architect": guest_read, "developer": {f"guest_{name}" for name in ALL},
+                 "reviewer": guest_read | {"validate_change"}}
         self.assertCountEqual(lead["agents"], roles)
         self.assertCountEqual((ROOT / "core/agents").glob("*.md"),
                               [ROOT / f"core/agents/{name}.md" for name in roles])
@@ -65,7 +67,8 @@ class TeamContract(unittest.TestCase):
         for role in [manager, lead, *(profile(f"core/agents/{n}.md") for n in roles)]:
             self.assertTrue(role["noBuiltinTools"])
             self.assertTrue(role["noExtensions"])
-            self.assertEqual(role["extensions"], ["/opt/pi/runtime/tools.mjs"])
+            self.assertFalse(ALL.intersection(role["tools"]))
+            self.assertEqual(role["extensions"], ["/opt/pi/runtime/guest-tools.mjs"])
             if role["model"] == "google-ai-ultra/gemini-4-carbon":
                 self.assertIn(role["thinking"], {"low", "medium", "high"})
 

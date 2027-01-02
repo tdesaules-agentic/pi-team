@@ -7,6 +7,12 @@ Run `bash tests/core-profiles.sh` with the `agentic-runtime` Core lab image
 to check definition resolution and launch flags. This does not exercise OAuth,
 tool execution, Manager recovery or end-to-end delegation.
 
+Managed profiles require `guest-tools.mjs` from agentic-runtime #35.
+Explicit Pi allowlists can restore built-in tools even when defaults are
+disabled. Select only `guest_*` operations so removing the extension leaves
+no matching native tool. Test this with `CORE_MISSING_ROUTER=1` in the
+isolated Core lab before any rollout.
+
 Herdsman 0.63.0 provisions `delegate_work` under
 `<agentDir>/pi-herdsman/worktrees/<assignment-id>`. Gondolin requires
 `/workspace/<mission>` and descendants. Block Direct admission until a

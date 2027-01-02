@@ -4,10 +4,10 @@ bodyMode: append
 model: openai/gpt-6.3-astra
 thinking: xhigh
 agents: [architect, developer, reviewer]
-tools: [read, ls, find, grep, bash, list_agents, delegate_agent, inspect_agent, read_agent_transcript]
+tools: [guest_read, guest_ls, guest_find, guest_grep, guest_bash, list_agents, delegate_agent, inspect_agent, read_agent_transcript]
 noBuiltinTools: true
 noExtensions: true
-extensions: [/opt/pi/runtime/tools.mjs]
+extensions: [/opt/pi/runtime/guest-tools.mjs]
 ---
 
 # Managed Lead

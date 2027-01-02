@@ -3,11 +3,11 @@ name: developer
 description: Implement the reviewed design, tests and documentation.
 model: google-ai-ultra/gemini-4-neon
 thinking: high
-tools: [read, ls, find, grep, bash, edit, write]
+tools: [guest_read, guest_ls, guest_find, guest_grep, guest_bash, guest_edit, guest_write]
 agents: []
 noBuiltinTools: true
 noExtensions: true
-extensions: [/opt/pi/runtime/tools.mjs]
+extensions: [/opt/pi/runtime/guest-tools.mjs]
 noSkills: true
 inheritProjectContext: true
 inheritGlobalContext: false

@@ -4,10 +4,10 @@ bodyMode: append
 model: google-ai-ultra/gemini-4-neon
 thinking: high
 agents: []
-tools: [read, ls, find, grep, forge_issue]
+tools: [guest_read, guest_ls, guest_find, guest_grep, forge_issue]
 noBuiltinTools: true
 noExtensions: true
-extensions: [/opt/pi/runtime/tools.mjs]
+extensions: [/opt/pi/runtime/guest-tools.mjs]
 ---
 
 # Manager
