@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.1
+
+- Merge pull request #12 from tdesaules-agentic/fix/11-core-tool-names (a9b0d16)
+- fix(team): restrict Core roles to namespaced guest operations (7c96a19)
+
 ## 1.1.0
 
 - Merge pull request #10 from tdesaules-agentic/feat/9-core-team (b639e95)
