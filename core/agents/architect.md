@@ -3,11 +3,11 @@ name: architect
 description: Challenge design, infrastructure and security before implementation.
 model: google-ai-ultra/gemini-4-carbon
 thinking: high
-tools: [read, ls, find, grep]
+tools: [guest_read, guest_ls, guest_find, guest_grep]
 agents: []
 noBuiltinTools: true
 noExtensions: true
-extensions: [/opt/pi/runtime/tools.mjs]
+extensions: [/opt/pi/runtime/guest-tools.mjs]
 noSkills: true
 inheritProjectContext: true
 inheritGlobalContext: false

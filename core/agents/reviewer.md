@@ -3,11 +3,11 @@ name: reviewer
 description: Independent read-only technical review and quality assurance.
 model: google-ai-ultra/gemini-4-carbon
 thinking: high
-tools: [read, ls, find, grep, validate_change]
+tools: [guest_read, guest_ls, guest_find, guest_grep, validate_change]
 agents: []
 noBuiltinTools: true
 noExtensions: true
-extensions: [/opt/pi/runtime/tools.mjs]
+extensions: [/opt/pi/runtime/guest-tools.mjs]
 noSkills: true
 inheritProjectContext: true
 inheritGlobalContext: false

@@ -20,9 +20,11 @@ for (const [category, name] of [
   assert.deepEqual(role.agents, category === "lead" ? ["architect", "developer", "reviewer"] : []);
   if (category === "chief") continue;
   const args = agentLaunchArgs(definition, { cwd: "/workspace", bodyPromptPath: "/tmp/fixture.md" });
-  for (const arg of ["--no-builtin-tools", "--no-extensions", "/opt/pi/runtime/tools.mjs"]) {
+  for (const arg of ["--no-builtin-tools", "--no-extensions", "/opt/pi/runtime/guest-tools.mjs"]) {
     assert.ok(args.includes(arg), `${name}: missing ${arg}`);
   }
-  assert.equal(role.tools.includes("bash"), ["managed-lead", "developer"].includes(name));
+  assert.equal(role.tools.includes("guest_bash"), ["managed-lead", "developer"].includes(name));
+  assert.ok(role.tools.includes("guest_read"));
+  assert.ok(!role.tools.some(t => ["read", "write", "edit", "bash", "ls", "grep", "find"].includes(t)));
   console.log(`${name}: ${role.model}:${role.thinking}`);
 }
