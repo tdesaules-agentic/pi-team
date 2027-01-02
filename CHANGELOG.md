@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.0
+
+- Merge pull request #10 from tdesaules-agentic/feat/9-core-team (b639e95)
+- feat(team): unify Core delivery and autonomous integration (44b879b)
+- docs(team): clarify approval and cleanup in the Core workflow (dcbb759)
+- test(team): qualify six candidate Core profiles in isolation (4ea186b)
+
 ## 1.0.0
 
 - Merge pull request #7 from tdesaules-agentic/ci/3-team-release (5154d37)
